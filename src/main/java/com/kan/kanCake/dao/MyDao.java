@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
@@ -40,8 +41,10 @@ public class MyDao {
 	public Object findById(String query,Object[] param, Class returnClassType) {
 	    return kanJdbcTemplate.queryForObject(SQLSelectorWebService.getQuery(query),param,new BeanPropertyRowMapper(returnClassType));
 	 }
-	
-	public List findListById(String query,Object[] param, Class returnClassType) {
+	public Object findByIdValue(String query, Object[] param, Class<?> returnClassType) {
+	    return kanJdbcTemplate.queryForObject(SQLSelectorWebService.getQuery(query),param,returnClassType);
+	}
+	    public List findListById(String query,Object[] param, Class returnClassType) {
         return kanJdbcTemplate.query(SQLSelectorWebService.getQuery(query),param,new BeanPropertyRowMapper(returnClassType));
      }
 	
@@ -52,9 +55,6 @@ public class MyDao {
 //		return param;
 		return kanJdbcTemplate.update(SQLSelectorWebService.getQuery(query),param[0],param[1]);
     }
-
-
-	
 	
 	public <T extends Object> T queryNameForObject(String queryName, Object[] param, Class<T> requiredType) {
         return kanJdbcTemplate.queryForObject(SQLSelectorWebService.getQuery(queryName),param, requiredType);
@@ -68,10 +68,13 @@ public class MyDao {
         return kanJdbcTemplate.queryForList(SQLSelectorWebService.getQuery(query), paramValues);
     }
 	
+	public void queryNameForUpdate(String query, MapSqlParameterSource transactionParams) {
+	    kanJdbcTemplate.update(SQLSelectorWebService.getQuery(query), transactionParams);
+    }
 	public void queryNameForUpdate(String query, Object[] paramValues) {
 	    kanJdbcTemplate.update(SQLSelectorWebService.getQuery(query), paramValues);
     }
-		
+			
 	public long queryNameForUpdateReturnLong(String query, SqlParameterSource parameters) {
 	    KeyHolder holder = new GeneratedKeyHolder();
 	    kanNamedJdbcTemplate.update(SQLSelectorWebService.getQuery(query), parameters, holder);
@@ -83,8 +86,10 @@ public class MyDao {
                 BeanPropertyRowMapper.newInstance(requiredType));
     }
    
-	public int queryNameForInteger(String queryName, Object[] paramValues) {
-        return kanJdbcTemplate.queryForObject(SQLSelectorWebService.getQuery(queryName), paramValues, Integer.class);
-    }
+
+	
+	
+	
+
 }
 
