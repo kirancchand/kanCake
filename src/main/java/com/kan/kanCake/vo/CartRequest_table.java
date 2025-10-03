@@ -4,7 +4,7 @@ package com.kan.kanCake.vo;
 public class CartRequest_table {
 	private int f_user_id;
 	private int f_cake_id;
-	private int cart_qty;
+	private int cake_qty;
 
 	public int getF_user_id() {
 		return f_user_id;
@@ -18,11 +18,12 @@ public class CartRequest_table {
 	public void setF_cake_id(int f_cake_id) {
 		this.f_cake_id = f_cake_id;
 	}
-	public int getCart_qty() {
-		return cart_qty;
+	public int getCake_qty() {
+		return cake_qty;
 	}
-	public void setCart_qty(int cart_qty) {
-		this.cart_qty = cart_qty;
+	public void setCake_qty(int cake_qty) {
+		this.cake_qty = cake_qty;
 	}
+
 
 }

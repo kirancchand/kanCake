@@ -2,6 +2,7 @@ package com.kan.kanCake.vo;
 
 public class ItemDetails {
 	 private String cake_name;
+	 private String cake_image;
 	 private int cake_id;
 	    private double cake_price;
 	    private int quantity;
@@ -9,6 +10,15 @@ public class ItemDetails {
 		public String getCake_name() {
 			return cake_name;
 		}
+		
+		public String getCake_image() {
+			return cake_image;
+		}
+
+		public void setCake_image(String cake_image) {
+			this.cake_image = cake_image;
+		}
+
 		public void setCake_name(String cake_name) {
 			this.cake_name = cake_name;
 		}

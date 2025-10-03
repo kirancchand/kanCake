@@ -11,7 +11,7 @@ public class OrderDetailsbyOrderId {
 	private int total_items;
 	private double order_total;
 	private LocalDate order_date; // or LocalDate if you prefer
-	private String f_order_status;
+	private String order_status;
 	private List<ItemDetails> item_details;
 	public String getOrder_id() {
 		return order_id;
@@ -49,11 +49,12 @@ public class OrderDetailsbyOrderId {
 	public void setOrder_date(LocalDate order_date) {
 		this.order_date = order_date;
 	}
-	public String getF_order_status() {
-		return f_order_status;
+	
+	public String getOrder_status() {
+		return order_status;
 	}
-	public void setF_order_status(String f_order_status) {
-		this.f_order_status = f_order_status;
+	public void setOrder_status(String order_status) {
+		this.order_status = order_status;
 	}
 	public List<ItemDetails> getItem_details() {
 		return item_details;

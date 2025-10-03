@@ -7,6 +7,7 @@ public class RegisterUserRequest {
 	private String last_name;
 	private String email_id;
 	private String password;
+	private String mobile_no;
 	private LocalDate date_of_birth;
 	private String gender;
 	private String city;
@@ -33,6 +34,13 @@ public class RegisterUserRequest {
 	}
 	public void setPassword(String password) {
 		this.password = password;
+	}
+	
+	public String getMobile_no() {
+		return mobile_no;
+	}
+	public void setMobile_no(String mobile_no) {
+		this.mobile_no = mobile_no;
 	}
 	public LocalDate getDate_of_birth() {
 		return date_of_birth;

@@ -6,11 +6,11 @@ public class OrderList {
 	private int order_slno;
 	private String order_id;
 	private String user_name;
-	private int f_userid;
+	private int f_user_id;
 	private int total_items;
 	private int order_total;
 	private Date order_date;
-	private String f_order_status;
+	private String order_status;
 	public int getOrder_slno() {
 		return order_slno;
 	}
@@ -29,11 +29,13 @@ public class OrderList {
 	public void setUser_name(String user_name) {
 		this.user_name = user_name;
 	}
-	public int getF_userid() {
-		return f_userid;
+	
+	
+	public int getF_user_id() {
+		return f_user_id;
 	}
-	public void setF_userid(int f_userid) {
-		this.f_userid = f_userid;
+	public void setF_user_id(int f_user_id) {
+		this.f_user_id = f_user_id;
 	}
 	public int getTotal_items() {
 		return total_items;
@@ -53,11 +55,11 @@ public class OrderList {
 	public void setOrder_date(Date order_date) {
 		this.order_date = order_date;
 	}
-	public String getF_order_status() {
-		return f_order_status;
+	public String getOrder_status() {
+		return order_status;
 	}
-	public void setF_order_status(String f_order_status) {
-		this.f_order_status = f_order_status;
+	public void setOrder_status(String order_status) {
+		this.order_status = order_status;
 	}
 	
 	

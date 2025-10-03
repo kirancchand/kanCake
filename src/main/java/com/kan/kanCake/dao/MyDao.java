@@ -85,6 +85,10 @@ public class MyDao {
         return kanJdbcTemplate.queryForObject(SQLSelectorWebService.getQuery(queryName), param,
                 BeanPropertyRowMapper.newInstance(requiredType));
     }
+
+   public Integer findValue(String query, Class<?> returnClassType ) {
+	   return (Integer) kanJdbcTemplate.queryForObject(SQLSelectorWebService.getQuery(query),returnClassType);
+   }
    
 
 	

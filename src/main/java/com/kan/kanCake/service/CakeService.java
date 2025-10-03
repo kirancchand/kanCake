@@ -27,6 +27,8 @@ import com.kan.kanCake.vo.Cart_table;
 import com.kan.kanCake.vo.CategoryRequest;
 import com.kan.kanCake.vo.Comments;
 import com.kan.kanCake.vo.CommentsRequest;
+import com.kan.kanCake.vo.CustomerQueryRequest;
+import com.kan.kanCake.vo.CustomerQueryResponse;
 import com.kan.kanCake.vo.ItemDetails;
 import com.kan.kanCake.vo.LoginDetails;
 import com.kan.kanCake.vo.OrderDetailsbyOrderId;
@@ -38,6 +40,7 @@ import com.kan.kanCake.vo.ProfileChangeRequest;
 import com.kan.kanCake.vo.RegisterUser;
 import com.kan.kanCake.vo.RegisterUserRequest;
 import com.kan.kanCake.vo.Response;
+import com.kan.kanCake.vo.SearchRequest;
 import com.kan.kanCake.vo.SplashImageRequest;
 
 @Service
@@ -59,7 +62,7 @@ public class CakeService {
 		} 
 		else {
 			mydao.queryForSave("user.registerUser", new Object[] { registerRequest.getFirst_name(),
-					registerRequest.getLast_name(), registerRequest.getEmail_id(), registerRequest.getPassword(),
+					registerRequest.getLast_name(), registerRequest.getEmail_id(), registerRequest.getPassword(),registerRequest.getMobile_no(),
 					registerRequest.getDate_of_birth(), registerRequest.getGender(), registerRequest.getCity() });
 			Response response = new Response();
 			response.setMessage("Registered Successfully!");
@@ -79,20 +82,25 @@ public class CakeService {
 		return response;
 	}
 
-	public Response getAllUsers() {
-		List<RegisterUser> allUsers = mydao.findAll("user.getAllUsers", RegisterUser.class);
+	public Response getAllUsers(SearchRequest searchRequest) {
+		List<RegisterUser> allUsers = mydao.findListById("user.getAllUsers",new Object[] {searchRequest.getNumberOfRows(),searchRequest.getStart() },RegisterUser.class);
 		Response response = new Response();
 		response.setMessage("Listed Successfully!!");
 		response.setStatus(200);
-		response.setData(allUsers);
+		Map<String,Object> data=new HashMap<>();
+		data.put("result",allUsers);
+		Integer total_count = (Integer) mydao.findValue("cake.totalcountOfUsers", Integer.class);
+		data.put("total_count", total_count); 
+		response.setData(data);
 		return response;
-	}
+	}  
 
 	public Response updateProfileByUserId(ProfileChangeRequest profileRequest, int user_id) {
 		mydao.queryNameForUpdate("user.updateProfileByUserId",
 				new Object[] { profileRequest.getFirst_name(), profileRequest.getLast_name(),
 						profileRequest.getPassword(), profileRequest.getDate_of_birth(), profileRequest.getGender(),
 						profileRequest.getCity(), LocalDateTime.now(), user_id });
+	
 		Response response = new Response();
 		response.setMessage("Updated Successfully!!");
 		response.setStatus(200);
@@ -208,15 +216,26 @@ public class CakeService {
 		return response;
 	}
 
-	public Response getAllCake() {
-		List<Cake> allCake = mydao.findAll("cake.all", Cake.class);
-		Response response = new Response();
-		response.setMessage("Listed Successfully!!");
-		response.setStatus(200);
-		response.setData(allCake);
-		return response;
+//	public Response getAllCake() {
+//		List<Cake> allCake = mydao.findAll("cake.all", Cake.class);
+//		Response response = new Response();
+//		response.setMessage("Listed Successfully!!");
+//		response.setStatus(200);
+//		response.setData(allCake);
+//		return response;
+//	}
+	public Response getAllCake(SearchRequest searchRequest) {
+	    List<Cake> allCake = mydao.findListById("cake.allCakesBySearch",new Object[] {searchRequest.getNumberOfRows(),searchRequest.getStart() },Cake.class);
+	    Response response = new Response();
+	    response.setMessage("Listed Successfully!!");
+	    response.setStatus(200);
+	    Map<String,Object> data = new HashMap<>();
+	    data.put("result",allCake);
+	    Integer total_count = (Integer) mydao.findValue("cake.totalcountOfCake", Integer.class);
+	    data.put("total_count",total_count);
+	    response.setData(data);
+	    return response;
 	}
-
 	public Response getCakeByCategoryId(int cake_category_id) {
 		List<Cake> allCake = mydao.findListById("cake.getCakeByCategoryId", new Object[] { cake_category_id },
 				Cake.class);
@@ -250,14 +269,18 @@ public class CakeService {
 		return response;
 	}
 
-	public Response getAllComments() {
-		List<Comments> allComments = mydao.findAll("cake.getAllComments", Comments.class);
+	public Response getAllComments(SearchRequest searchRequest) {
+		List<Comments> allComments = mydao.findListById("cake.getAllComments",new Object[] {searchRequest.getNumberOfRows(),searchRequest.getStart()}, Comments.class);
 		Response response = new Response();
 		response.setMessage("Listed Successfully!!");
 		response.setStatus(200);
-		response.setData(allComments);
+		Map<String,Object> data= new HashMap<>();
+		data.put("result",allComments);
+		Integer total_count = (Integer) mydao.findValue("cake.totalcountOfComments", Integer.class);
+		response.setData(data);
 		return response;
 	}
+    
 
 	public Response getCakeWithCommentsByCakeId(int cake_id) {
 		// Step 1: Get all comments for that cake (with username and cake name)
@@ -276,7 +299,7 @@ public class CakeService {
 
 	public Response addToCart(CartRequest_table cartrequest) {
 		mydao.queryForSave("cake.addToCart", new Object[] { cartrequest.getF_user_id(), cartrequest.getF_cake_id(),
-				cartrequest.getCart_qty(), LocalDateTime.now() });
+				cartrequest.getCake_qty(), LocalDateTime.now() });
 		Response response = new Response();
 		response.setMessage("Added Successfully!!");
 		response.setStatus(200);
@@ -367,12 +390,16 @@ public class CakeService {
 		return response;
 	}
 
-	public Response getAllOrders() {
-		List<OrderList> allOrders = mydao.findAll("cake.getAllOrders", OrderList.class);
+	public Response getAllOrders(SearchRequest searchRequest) {
+		List<OrderList> allOrders = mydao.findListById("cake.getAllOrders",new Object[] {searchRequest.getNumberOfRows(),searchRequest.getStart()}, OrderList.class);
 		Response response = new Response();
 		response.setMessage("Listed Successfully!!");
 		response.setStatus(200);
-		response.setData(allOrders);
+		Map<String,Object> data=new HashMap<>();
+		data.put("result",allOrders);
+		Integer total_count=(Integer) mydao.findValue("cake.totalCountofOrders", Integer.class);
+		data.put("total_count",total_count);
+		response.setData(data);
 		return response;
 
 	}
@@ -382,7 +409,7 @@ public class CakeService {
 				OrderList.class);
 		Response response = new Response();
 		response.setMessage("Listed Successfully!!");
-		response.setStatus(200);
+		response.setStatus(200); 
 		response.setData(orderHistoryByUserId);
 		return response;
 
@@ -422,8 +449,30 @@ public class CakeService {
 		return response;
 	}
 
+	public Response addCustomerQuery(CustomerQueryRequest customerQueryRequest) {
+		mydao.queryForSave("cake.addCustomerQuery", new Object[] {customerQueryRequest.getCustomer_name(),customerQueryRequest.getE_mail(),customerQueryRequest.getMobile_no(),customerQueryRequest.getLocation(),customerQueryRequest.getMessage() });
+		Response response = new Response();
+		response.setMessage("Added Successfully!!");
+		response.setStatus(200);
+		response.setData(customerQueryRequest);
+        return response;
+	}
+
+	public Response getAllCustomerQuery(SearchRequest searchRequest) {
+		List<CustomerQueryResponse> allQueries = mydao.findListById("cake.getAllQueries",new Object[] {searchRequest.getNumberOfRows(),searchRequest.getStart()}, CustomerQueryResponse.class);
+		Response response = new Response();
+		response.setMessage("Listed Successfully!!");
+		response.setStatus(200);
+		Map<String,Object> data=new HashMap<>();
+		data.put("result",allQueries);
+		Integer total_count=(Integer) mydao.findValue("cake.totalCountofQueries", Integer.class);
+		data.put("total_count",total_count);
+		response.setData(data);
+		return response;
+	}
+
 //	public Response cakeByCategory(@RequestBody List<Map<String, Object>> requestBody) {
-////        mydao.queryNameForUpdate("book.add",new Object[] {bookrequest.getBook_name(),bookrequest.getBook_author(),bookrequest.getBook_description(),bookrequest.getBook_price(),bookrequest.getBook_qty(),bookrequest.getBook_rating(),bookrequest.getBook_status().getValue(),bookrequest.getBook_for().getValue(),bookrequest.getBranch().getValue(),bookrequest.getF_product_image_id(),bookrequest.getBook_type().getValue(),bookrequest.getLanguage().getValue(),bookrequest.getBookowneruser().getValue(),bookrequest.getBook_service_status().getValue(),bookrequest.getBook_category().getValue()});
+////        mydao.queryNameForUpdate( "book.add",new Object[] {bookrequest.getBook_name(),bookrequest.getBook_author(),bookrequest.getBook_description(),bookrequest.getBook_price(),bookrequest.getBook_qty(),bookrequest.getBook_rating(),bookrequest.getBook_status().getValue(),bookrequest.getBook_for().getValue(),bookrequest.getBranch().getValue(),bookrequest.getF_product_image_id(),bookrequest.getBook_type().getValue(),bookrequest.getLanguage().getValue(),bookrequest.getBookowneruser().getValue(),bookrequest.getBook_service_status().getValue(),bookrequest.getBook_category().getValue()});
 //		Response response = new Response();
 //		response.setMessage("Successfully!!");
 //		response.setStatus(200);

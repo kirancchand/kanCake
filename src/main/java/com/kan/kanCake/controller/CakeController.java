@@ -21,17 +21,19 @@ import com.kan.kanCake.vo.CakeWithComments;
 import com.kan.kanCake.vo.CartRequest_table;
 import com.kan.kanCake.vo.CategoryRequest;
 import com.kan.kanCake.vo.CommentsRequest;
+import com.kan.kanCake.vo.CustomerQueryRequest;
 import com.kan.kanCake.vo.LoginDetails;
 import com.kan.kanCake.vo.OrderRequest;
 import com.kan.kanCake.vo.PlaceOrderRequest;
 import com.kan.kanCake.vo.ProfileChangeRequest;
 import com.kan.kanCake.vo.RegisterUserRequest;
 import com.kan.kanCake.vo.Response;
+import com.kan.kanCake.vo.SearchRequest;
 import com.kan.kanCake.vo.SplashImageRequest;
 
-@CrossOrigin
 @RestController
 @RequestMapping("/cake")
+@CrossOrigin(origins = { "http://localhost:3000", "http://localhost:3001" })
 public class CakeController {
 
 	@Autowired
@@ -54,8 +56,8 @@ public class CakeController {
 	}
 
 	@RequestMapping("/getAllUsers")
-	public Response getAllUsers() {
-		return cakeService.getAllUsers();
+	public Response getAllUsers(@RequestBody SearchRequest searchRequest) {
+		return cakeService.getAllUsers(searchRequest);
 	}
 
 	@RequestMapping("/updateProfileByUserId/{user_id}")
@@ -63,10 +65,12 @@ public class CakeController {
 			@PathVariable("user_id") int user_id) {
 		return cakeService.updateProfileByUserId(profileRequest, user_id);
 	}
+
 	@RequestMapping("/checkLogin")
 	public Response checkLogin(@RequestBody LoginDetails loginDetails) {
 		return cakeService.checkLogin(loginDetails);
 	}
+
 	@RequestMapping("/addCategory")
 	public Response addCategory(@RequestBody CategoryRequest category) {
 		return cakeService.addCategory(category);
@@ -108,9 +112,9 @@ public class CakeController {
 		return cakeService.deleteCake(cake_id);
 	}
 
-	@RequestMapping("/getAllCake")
-	public Response getAllCake() {
-		return cakeService.getAllCake();
+	@PostMapping("/getAllCake")
+	public Response getAllCake(@RequestBody SearchRequest searchRequest) {
+		return cakeService.getAllCake(searchRequest);
 	}
 
 	@RequestMapping("/getCakeByCategoryId/{cake_category_id}")
@@ -130,8 +134,8 @@ public class CakeController {
 	}
 
 	@RequestMapping("/getAllComments")
-	public Response getAllComments() {
-		return cakeService.getAllComments();
+	public Response getAllComments(@RequestBody SearchRequest searchRequest) {
+		return cakeService.getAllComments(searchRequest);
 	}
 
 	@RequestMapping("/getCakeWithCommentsByCakeId/{cake_id}")
@@ -166,9 +170,9 @@ public class CakeController {
 		return cakeService.placeOrder(request);
 	}
 
-	@GetMapping("/getAllOrders")
-	public Response getAllOrders() {
-		return cakeService.getAllOrders();
+	@RequestMapping("/getAllOrders")
+	public Response getAllOrders(@RequestBody SearchRequest searchRequest) {
+		return cakeService.getAllOrders(searchRequest);
 
 	}
 
@@ -191,8 +195,16 @@ public class CakeController {
 	public Response getAllSplashImages() {
 		return cakeService.getAllSplashImages();
 	}
-	
-	
+
+	@RequestMapping("/addCustomerQuery")
+	public Response addCustomerQuery(@RequestBody CustomerQueryRequest customerQueryRequest) {
+		return cakeService.addCustomerQuery(customerQueryRequest);
+	}
+
+	@RequestMapping("/getAllCustomerQuery")
+	public Response getAllCustomerQuery(@RequestBody SearchRequest searchRequest) {
+		return cakeService.getAllCustomerQuery(searchRequest);
+	}
 
 //	@RequestMapping("/comments")
 //	public Response comments(@RequestBody List<Map<String, Object>> requestBody) {
